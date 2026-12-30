@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A surprise for my brother</title>
+<meta name="claude:search" content="A birthday surprise website for a brother, in midnight blue, pink and gold. It has a countdown, a candle cake, five gift boxes with promises, a photo slider, fireworks, a final hug message and optional music.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f33;--pu:#5b2a86;--pk:#ff6fb5;--go:#ffd479;--tx:#fff4fb;--glass:rgba(255,255,255,.09);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--tx);background:radial-gradient(circle at 20% 10%,var(--pu),transparent 55%),radial-gradient(circle at 90% 90%,#8a2c6d,transparent 50%),var(--bg);background-attachment:fixed;min-height:100vh;overflow-x:hidden;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+main{position:relative;z-index:6;max-width:760px;margin:auto;padding:64px 18px 90px}
+section{animation:in .9s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;align-items:center;gap:26px}
+@keyframes in{from{opacity:0;transform:perspective(900px) rotateX(18deg) translateY(50px) scale(.94)}}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.25;background:linear-gradient(90deg,var(--go),var(--pk),#c9a6ff,var(--go));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;padding:0 8px}
+h1{font-size:clamp(2rem,7vw,3.6rem)}h2{font-size:clamp(1.7rem,6vw,2.8rem)}
+@keyframes shine{to{background-position:300%}}
+.glass{background:var(--glass);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:26px;padding:26px;line-height:1.8;font-size:1.12rem;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+button,.up{font:700 1.05rem 'Playfair Display',Georgia,serif;border:0;border-radius:40px;padding:14px 28px;cursor:pointer;color:#2a0b35;background:linear-gradient(120deg,var(--go),var(--pk));box-shadow:0 0 24px rgba(255,111,181,.6);transition:transform .25s}
+button:hover,.up:hover{transform:translateY(-3px) scale(1.04)}
+button:focus-visible,.up:focus-within{outline:3px solid #fff;outline-offset:3px}
+#music{position:fixed;right:14px;top:calc(12px + env(safe-area-inset-top,0px));z-index:20;padding:9px 16px;font-size:.9rem}
+.count{position:fixed;inset:0;z-index:15;display:grid;place-content:center;background:var(--bg);font:700 8rem 'Playfair Display',Georgia,serif;color:var(--go)}
+.count span{animation:pop 1s}
+@keyframes pop{from{transform:scale(2.6) rotate(-20deg);opacity:0}}
+.cake{position:relative;width:240px;height:220px;animation:bob 4s ease-in-out infinite}
+.big{transform-origin:top;margin-bottom:50px;scale:1.2}
+.t{position:absolute;left:50%;translate:-50%;border-radius:16px 16px 8px 8px;box-shadow:inset 0 -12px 0 rgba(0,0,0,.15),0 0 30px rgba(255,111,181,.45)}
+.t:before{content:"";position:absolute;inset:0 0 auto;height:22px;border-radius:16px;background:radial-gradient(circle at 12px 14px,#fff4fb 12px,transparent 13px) 0 0/26px 30px}
+.a{bottom:12px;width:220px;height:70px;background:#c2458f}.b{bottom:82px;width:170px;height:58px;background:#8d4bc4}.c{bottom:140px;width:118px;height:44px;background:#e66aa8}
+.plate{position:absolute;bottom:0;left:0;right:0;height:14px;border-radius:50%;background:var(--go)}
+.k{position:absolute;bottom:182px;width:8px;height:28px;background:repeating-linear-gradient(45deg,#fff 0 4px,var(--go) 4px 8px)}
+.k:after{content:"";position:absolute;left:-3px;top:-20px;width:14px;height:20px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fff,var(--go) 40%,#ff7a3d);box-shadow:0 0 24px 8px rgba(255,190,80,.6);animation:fl .35s infinite alternate}
+@keyframes fl{to{transform:scale(.85,1.15) rotate(5deg)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.fx{position:fixed;bottom:-70px;z-index:4;pointer-events:none;animation:rise linear infinite;font-size:1.6rem}
+@keyframes rise{50%{margin-left:40px}to{transform:translateY(-115vh) rotate(25deg)}}
+.gifts{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.gift{width:104px;height:104px;position:relative;border-radius:14px;padding:0;background:var(--col);box-shadow:0 0 28px var(--col);animation:bob 3s ease-in-out infinite}
+.gift:before{content:"";position:absolute;inset:0 44%;background:var(--go)}
+.gift:after{content:"🎀";position:absolute;top:-28px;left:0;right:0;font-size:2.4rem}
+.gift.o{animation:var(--an) 1s;opacity:.55}
+@keyframes spin{50%{transform:rotateY(180deg) scale(1.3)}to{transform:rotateY(360deg)}}
+@keyframes jump{30%{transform:translateY(-60px) scale(1.15)}60%{transform:translateY(0) scale(1.2,.8)}}
+@keyframes wig{20%,60%{transform:rotate(-25deg) scale(1.2)}40%,80%{transform:rotate(25deg) scale(1.2)}}
+@keyframes flip{50%{transform:rotateX(180deg) scale(1.25)}to{transform:rotateX(360deg)}}
+@keyframes burst{50%{transform:scale(1.55);filter:brightness(2)}}
+.p{width:100%;padding:16px 20px;animation:in .7s}
+.frame{width:min(100%,420px);aspect-ratio:4/5;position:relative;padding:12px;border-radius:24px;background:linear-gradient(130deg,var(--go),var(--pk),var(--pu),var(--go));background-size:300%;animation:shine 6s linear infinite}
+.ph{width:100%;height:100%;border-radius:16px;overflow:hidden;background:var(--bg);display:flex;transition:none}
+.strip{display:flex;width:100%;height:100%;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.slide{min-width:100%;height:100%;display:grid;place-content:center;gap:12px;font-size:3rem}
+.slide img{width:100%;height:100%;object-fit:contain;min-height:0}
+.slide{grid-template:100%/100%;place-items:center}
+.slide small{font-size:1rem;display:block}
+.heart{position:absolute;font-size:2.6rem;animation:bob 3s infinite}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}.fx{display:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const h=React.createElement,{useState,useEffect}=React;
+const cv=document.getElementById('sky'),g=cv.getContext('2d');
+let W,H,parts=[],party=false,tick=0;
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener('resize',size);
+const cols=['#ffd479','#ff6fb5','#c9a6ff','#7fd8ff'];
+const stars=Array.from({length:110},()=>[Math.random(),Math.random(),Math.random()*1.7+.3]);
+function boom(x,y,n=60){for(let i=0;i<n;i++){const a=Math.random()*7,s=Math.random()*5+1;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:80,c:cols[i%4]})}}
+(function draw(){tick++;g.clearRect(0,0,W,H);
+stars.forEach(([x,y,r],i)=>{g.globalAlpha=.4+.6*Math.abs(Math.sin(tick/50+i));g.fillStyle=i%5?'#fff':'#ffd479';g.beginPath();g.arc(x*W,y*H,r,0,7);g.fill()});
+if(party&&tick%35==0)boom(Math.random()*W,Math.random()*H*.55);
+parts=parts.filter(p=>p.l-->0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;g.globalAlpha=p.l/80;g.fillStyle=p.c;g.fillRect(p.x,p.y,4,6)});
+requestAnimationFrame(draw)})();
+/* Soft music-box "Happy Birthday", generated in the browser */
+let ac,timer;
+const tune=[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
+function play(){ac=new(window.AudioContext||window.webkitAudioContext)();const run=()=>{let t=ac.currentTime+.1;tune.forEach(([f,d])=>{const o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.12,t+.03);v.gain.exponentialRampToValueAtTime(.0001,t+d*.55+.3);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d*.55+.35);t+=d*.55});timer=setTimeout(run,(t-ac.currentTime+1.5)*1000)};run()}
+function stop(){clearTimeout(timer);ac&&ac.close();ac=null}
+const Cake=({big})=>h('div',{className:'cake'+(big?' big':''),role:'img','aria-label':'Birthday cake with glowing candles'},h('div',{className:'plate'}),...['a','b','c'].map(c=>h('div',{key:c,className:'t '+c})),[92,116,140].map(x=>h('i',{key:x,className:'k',style:{left:x}})));
+const Floats=({list})=>list.flatMap((e,i)=>[0,1].map(j=>h('span',{key:i+'-'+j,className:'fx','aria-hidden':true,style:{left:((i*2+j)*(100/(list.length*2))+2)+'%',animationDuration:(9+(i*3+j*5)%8)+'s',animationDelay:-(i*2.3+j*6)+'s'}},e)));
+const Btn=(t,f)=>h('button',{onClick:f},t);
+const promises=['I promise to make you smile whenever life feels difficult.','I promise to give you my time whenever you need me.','I promise to create beautiful memories with you.','I promise to stand beside you through every situation.','I promise to be your forever support, no matter how much life changes.'];
+function Gifts({next}){const[open,set]=useState([]);
+return h('section',null,h('h2',null,'Five promises, five gifts of time'),h('p',null,open.length<5?'Tap each gift to unwrap it ('+open.length+' of 5)':'All five are yours, forever ❤️'),
+h('div',{className:'gifts'},['spin','jump','wig','flip','burst'].map((an,i)=>h('button',{key:i,className:'gift'+(open.includes(i)?' o':''),style:{'--col':['#ff5fa2','#8f5bff','#3f8cff','#d94fd0','#ff8a5c'][i],'--an':an,animationDelay:open.includes(i)?'0s':-i*.5+'s'},'aria-label':'Open gift '+(i+1),onClick:e=>{if(open.includes(i))return;const r=e.currentTarget.getBoundingClientRect();boom(r.x+52,r.y+52);set([...open,i])}}))),
+open.map(i=>h('div',{key:i,className:'glass p'},'🎁 '+promises[i])).reverse(),open.length==5&&Btn('See our memories 📸',next))}
+const KEY='bro-photos';
+function Gallery({photos,setPhotos,next}){const[n,setN]=useState(0),[msg,setMsg]=useState('');const count=photos.length;
+useEffect(()=>{const t=setInterval(()=>setN(v=>(v+1)%count),4000);return()=>clearInterval(t)},[count,n]);
+function add(e){const files=[...e.target.files];e.target.value='';Promise.all(files.map(f=>new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.8))};im.onerror=()=>res(null);im.src=u}))).then(a=>{const good=a.filter(Boolean);if(!good.length){setMsg('That file could not be read. Try a JPG or PNG photo.');return}const all=[...photos.filter(Boolean),...good];setPhotos(all);setN(0);try{localStorage.setItem(KEY,JSON.stringify(all));setMsg('Photos added and saved on this device.')}catch(x){setMsg('Photos added, but too large to save. They will last until you close the page.')}})}
+return h('section',null,h('h2',null,'Our Memories, Our Forever Story ❤️'),
+h('div',{className:'frame'},h('div',{className:'ph'},h('div',{className:'strip',style:{transform:'translateX(-'+n*100+'%)'}},photos.map((p,i)=>h('div',{key:i,className:'slide'},p?h('img',{src:p,alt:'Memory '+(i+1)}):h('div',null,['🧸','🚲','🎈','🤝'][i%4],h('small',null,'Your photo goes here')))))),h('span',{className:'heart',style:{top:-20,left:-10}},'💖'),h('span',{className:'heart',style:{bottom:-16,right:-10}},'💕')),
+h('div',{className:'row'},Btn('‹ Previous',()=>setN((n-1+count)%count)),h('span',null,(n+1)+' / '+count),Btn('Next ›',()=>setN((n+1)%count))),
+h('div',{className:'row'},h('label',{className:'up'},'Add our photos',h('input',{type:'file',accept:'image/*',multiple:true,onChange:add})),photos[0]&&Btn('Remove all',()=>{setPhotos([null,null,null,null]);setN(0);setMsg('');try{localStorage.removeItem(KEY)}catch(x){}})),
+h('p',{role:'status'},msg),Btn('One last surprise 🎂',next))}
+function App(){const[count,setC]=useState(3),[page,setP]=useState(0),[on,setOn]=useState(false),[hug,setHug]=useState(false);
+const[photos,setPhotos]=useState(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.length)return s}catch(x){}return[null,null,null,null]});
+useEffect(()=>{if(count<0)return;const t=setTimeout(()=>setC(count-1),1000);return()=>clearTimeout(t)},[count]);
+useEffect(()=>{party=page==4;if(party)boom(W/2,H/3,150)},[page]);
+const go=p=>{setP(p);scrollTo({top:0,behavior:'smooth'});boom(W/2,H/2,100)};
+const pages=[
+()=>h('section',null,h('h1',null,'A Special Surprise for My Special Brother ❤️'),h(Cake),Btn('Open Your Surprise 🎁',()=>{if(!on){play();setOn(true)}go(1)})),
+()=>h('section',null,h('h1',null,'HAPPY BIRTHDAY, BROTHER! 🎉'),h('p',{className:'glass',style:{fontSize:'clamp(1.25rem,4.8vw,1.6rem)',lineHeight:1.7,color:'#fff',background:'rgba(8,10,40,.82)'}},'You’re not just my brother; you’re one of the most precious gifts life has given me. May your life be filled with happiness, success, laughter and endless beautiful memories. I’ll always be there for you. Love you forever! ❤️'),Btn('Unwrap your gifts ✨',()=>go(2))),
+()=>h(Gifts,{next:()=>go(3)}),
+()=>h(Gallery,{photos,setPhotos,next:()=>go(4)}),
+()=>h('section',null,h(Cake,{big:true}),h('h2',null,'No matter how old we grow, you’ll always be my little world of happiness. Happy Birthday, Brother! ❤️'),!hug?Btn('One More Hug 🤗',()=>{setHug(true);boom(W/2,H/2,220);setTimeout(()=>{const e=document.getElementById('hug');e&&e.scrollIntoView({behavior:'smooth'})},100)}):h('div',{id:'hug',className:'glass p'},h('h2',null,'🤗 Come here, you!'),h('p',null,'If I could wrap one thing for you today, it would be this hug: for every fight we’ve had, every laugh we’ve shared, and every day still ahead. Whatever life brings, you’ll never face it alone. I’m so lucky you’re my brother. ❤️')),Btn('Play it again 🔁',()=>{setHug(false);go(0)}))];
+return h(React.Fragment,null,h('button',{id:'music','aria-pressed':on,onClick:()=>{on?stop():play();setOn(!on)}},on?'⏸ Pause music':'▶ Play music'),
+count>=0?h('div',{className:'count',onClick:()=>setC(-1)},h('span',{key:count},count||'🎉')):h(React.Fragment,null,
+h(Floats,{key:page,list:page==0||page==4?['🎈','🎊','🎈','✨','🎈']:['💗','🦋','✨','💜','🦋']}),h('main',null,h(pages[page],{key:page}))))}
+ReactDOM.createRoot(document.getElementById('app')).render(h(App));
+</script>
+</body>
+</html>
